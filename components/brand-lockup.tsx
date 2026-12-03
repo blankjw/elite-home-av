@@ -31,7 +31,7 @@ export function BrandLockup({ variant = "hero", className = "", linked = true, o
       <LogoMark size={markSize} onLight={onLight} className="shrink-0" />
       <div className="min-w-0">
         <Wordmark variant={variant} onLight={onLight} />
-        <p className={`mt-1 text-[0.65rem] uppercase tracking-[0.22em] ${onLight ? "text-[#526274]" : "text-[#B8C3CF]"}`}>Integrated Technology</p>
+        <p className={`mt-1 text-xs uppercase tracking-[0.22em] ${onLight ? "text-[#526274]" : "text-[#B8C3CF]"}`}>Integrated Technology</p>
       </div>
     </div>
   )

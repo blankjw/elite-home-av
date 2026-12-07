@@ -2,13 +2,17 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { SiteCta } from "@/components/site-cta"
 import { CASE_STUDIES } from "@/lib/case-studies"
+import { pageMetadata } from "@/lib/seo"
 
 const study = CASE_STUDIES.find((item) => item.slug === "under-the-surface")!
 
 export const metadata: Metadata = {
-  title: "Private Case Study Review | Elite Home AV",
+  ...pageMetadata({
+    title: `${study.title} | Elite Home AV Case Study Review`,
+    description: study.summary,
+    path: `/gallery/${study.slug}`,
+  }),
   robots: { index: false, follow: false },
-  alternates: { canonical: "https://www.elitehomeav.com/gallery" },
 }
 
 export default function UnderTheSurfaceReview() {

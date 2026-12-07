@@ -7,11 +7,11 @@ export function ConceptualStills() {
         <p className="mt-6 max-w-xl text-sm leading-6 text-[#B8C3CF]">Illustrative stills only. Not a client residence, installed project, or evidence of completed work.</p>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           <figure className="overflow-hidden border border-[#B8C3CF]/30">
-            <img src="/images/concepts/concealed-keypad-dusk.png" alt="Conceptual dusk interior with a flush keypad on plaster" className="h-full w-full object-cover" />
+            <img src="/images/concepts/concealed-keypad-dusk.png" alt="Conceptual dusk interior with a flush keypad on plaster" loading="lazy" className="h-full w-full object-cover" />
             <figcaption className="px-4 py-3 text-[10px] uppercase tracking-[0.18em] text-[#B8C3CF]">Conceptual · concealed control</figcaption>
           </figure>
           <figure className="overflow-hidden border border-[#B8C3CF]/30">
-            <img src="/images/concepts/circadian-living-dusk.png" alt="Conceptual dusk living space with circadian architectural lighting" className="h-full w-full object-cover" />
+            <img src="/images/concepts/circadian-living-dusk.png" alt="Conceptual dusk living space with circadian architectural lighting" loading="lazy" className="h-full w-full object-cover" />
             <figcaption className="px-4 py-3 text-[10px] uppercase tracking-[0.18em] text-[#B8C3CF]">Conceptual · circadian living</figcaption>
           </figure>
         </div>

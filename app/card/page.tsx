@@ -4,6 +4,7 @@ import { Globe, Mail, MapPin, MessageSquare, Phone, UserPlus } from 'lucide-reac
 import { CARD } from '@/lib/card'
 import { SOCIAL_URLS } from '@/lib/site'
 import { cardQrSvg, getLiveCardUrl } from '@/lib/qr'
+import { OG_IMAGE } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'John Blank | Elite Home AV',
@@ -13,10 +14,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'John Blank | Elite Home AV',
     description: 'Owner, Elite Home AV LLC — Lumberton, TX · Southeast Texas',
-    url: '/card',
+    url: CARD.cardUrl,
     siteName: 'Elite Home AV',
     locale: 'en_US',
     type: 'profile',
+    images: [OG_IMAGE],
   },
 }
 

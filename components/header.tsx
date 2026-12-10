@@ -44,10 +44,13 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <Link href="/contact" className="e-header-cta">
-          <span>Let&apos;s talk</span>
-          <ArrowUpRight size={15} aria-hidden="true" />
-        </Link>
+        <div className="e-header-actions">
+          <TrackedPhoneLink location="header" className="e-header-phone" />
+          <Link href="/contact" className="e-header-cta">
+            <span>Let&apos;s talk</span>
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
         <button
           ref={button}
           className="e-menu-toggle"

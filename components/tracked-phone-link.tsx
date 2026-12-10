@@ -3,7 +3,7 @@ import { track } from "@vercel/analytics"
 import { CONTACT } from "@/lib/site"
 
 type Props = {
-  location: "hero" | "header_mobile" | "footer"
+  location: "hero" | "header" | "header_mobile" | "footer"
   className?: string
   children?: React.ReactNode
 }

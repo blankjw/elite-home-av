@@ -498,6 +498,25 @@ button { cursor: pointer; }
   transform: scaleX(1);
 }
 
+.e-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.e-header-phone {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--e-ivory);
+  white-space: nowrap;
+  transition: color var(--e-speed) ease;
+}
+
+.e-header-phone:hover {
+  color: var(--e-brass);
+}
+
 .e-header-cta {
   display: inline-flex;
   align-items: center;
@@ -1201,7 +1220,7 @@ button { cursor: pointer; }
 
 @media (max-width: 1100px) {
   .e-desktop-nav { gap: 22px; }
-  .e-header-cta { display: none; }
+  .e-header-actions { display: none; }
   .arrival-heading { grid-template-columns: 1.25fr 0.9fr; gap: 32px; }
   .e-capability-row { grid-template-columns: 44px minmax(180px, 0.9fr) 1fr 24px; }
   .solution-directory { grid-template-columns: repeat(2, minmax(0, 1fr)); }

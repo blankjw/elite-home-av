@@ -23,6 +23,7 @@ export const SOCIAL_LINKS = [
   { label: "X", href: "https://x.com/elitehomeavllc" },
   { label: "Instagram", href: "https://www.instagram.com/elitehomeavllc/" },
   { label: "Facebook", href: FACEBOOK_URL },
+  { label: "Nextdoor", href: "https://nextdoor.com/pages/elite-home-av-lumberton-tx/" },
   { label: "TikTok", href: "https://www.tiktok.com/@elitehomeavllc" },
   { label: "YouTube", href: "https://www.youtube.com/@EliteHomeAVllc" },
 ] as const

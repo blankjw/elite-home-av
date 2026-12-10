@@ -73,7 +73,7 @@ export default function Home() {
               <div className="experience-photo">
                 <EditorialImage
                   name="outdoor"
-                  alt="Flush frameless in-ceiling architectural speakers inside and recessed cedar-soffit speakers on the patio, controlled from a multi-zone tablet"
+                  alt="Covered limestone and cedar patio with four equally spaced ceiling speakers and a flush-mounted outdoor TV above a linear fireplace"
                 />
               </div>
               <div className="experience-caption">

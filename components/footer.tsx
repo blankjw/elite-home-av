@@ -26,31 +26,43 @@ export function Footer() {
       <div className="e-shell">
         <div className="e-footer-invite">
           <div>
-            <p className="e-kicker">Your next chapter</p>
-            <h2>Let&apos;s talk about your space.</h2>
+            <p className="e-kicker">Start a project</p>
+            <h2>
+              Let&apos;s plan your space.
+            </h2>
           </div>
           <Link href="/contact" className="e-button">
-            Start a conversation <ArrowUpRight size={18} />
+            <span>Schedule a walkthrough</span>
+            <ArrowUpRight size={17} aria-hidden="true" />
           </Link>
         </div>
+
         <div className="e-footer-grid">
           <div>
             <BrandLockup variant="footer" linked={false} />
             <p className="e-footer-description">
-              Integrated technology.
+              Integrated audio, theater, lighting, security, and networks.
               <br />
-              Personal service. Southeast Texas.
+              Based in Lumberton, serving Southeast Texas.
             </p>
           </div>
           <div>
-            <p className="e-kicker">Get in touch</p>
+            <p className="e-kicker">Direct contact</p>
             <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
             <a href={CONTACT.emailHref}>{CONTACT.email}</a>
-            {SOCIAL_LINKS.map(({ label, href }) => (
-              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Elite Home AV on ${label} (opens in a new tab)`}>
-                {label}
-              </a>
-            ))}
+            <div className="e-footer-socials">
+              {SOCIAL_LINKS.map(({ label, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Elite Home AV on ${label} (opens in a new tab)`}
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
             <p>{CONTACT.location}</p>
           </div>
           <div>
@@ -62,12 +74,19 @@ export function Footer() {
             <Link href="/about">About ELITE</Link>
           </div>
         </div>
+
         <div className="e-footer-bottom">
           <span>&copy; {new Date().getFullYear()} Elite Home AV LLC</span>
           <div>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
-            <a href="https://elite-private-job-log-hosted.jwblank.workers.dev/" rel="nofollow" aria-label="Admin — private job log">Admin</a>
+            <a
+              href="https://elite-private-job-log-hosted.jwblank.workers.dev/"
+              rel="nofollow"
+              aria-label="Admin private job log"
+            >
+              Admin
+            </a>
           </div>
         </div>
       </div>

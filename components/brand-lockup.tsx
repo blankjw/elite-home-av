@@ -8,30 +8,45 @@ type BrandLockupProps = {
   onLight?: boolean
 }
 
-function Wordmark({ variant, onLight }: { variant: "hero" | "nav" | "footer", onLight?: boolean }) {
+function Wordmark({ variant, onLight }: { variant: "hero" | "nav" | "footer"; onLight?: boolean }) {
   const size =
     variant === "hero"
-      ? "text-xl sm:text-2xl"
+      ? "text-2xl sm:text-3xl"
       : variant === "footer"
-        ? "text-xl sm:text-2xl"
-        : "text-lg sm:text-xl"
+        ? "text-2xl"
+        : "text-xl sm:text-[22px]"
 
   return (
-    <p className={`font-serif ${size} tracking-[0.015em] whitespace-nowrap leading-none ${onLight ? "text-[#0B1526]" : "text-white"}`}>
+    <p
+      className={`font-serif ${size} font-medium tracking-[0.16em] whitespace-nowrap leading-none ${
+        onLight ? "text-[#141517]" : "text-[#F4F1EA]"
+      }`}
+    >
       ELITE
     </p>
   )
 }
 
-export function BrandLockup({ variant = "hero", className = "", linked = true, onLight = false }: BrandLockupProps) {
-  const markSize = variant === "hero" ? 72 : variant === "footer" ? 52 : 40
+export function BrandLockup({
+  variant = "hero",
+  className = "",
+  linked = true,
+  onLight = false,
+}: BrandLockupProps) {
+  const markSize = variant === "hero" ? 64 : variant === "footer" ? 46 : 36
 
   const content = (
-    <div className={`flex items-center gap-3 sm:gap-5 ${className}`}>
+    <div className={`flex items-center gap-3.5 sm:gap-4 ${className}`}>
       <LogoMark size={markSize} onLight={onLight} className="shrink-0" />
       <div className="min-w-0">
         <Wordmark variant={variant} onLight={onLight} />
-        <p className={`mt-1 text-xs uppercase tracking-[0.22em] ${onLight ? "text-[#526274]" : "text-[#B8C3CF]"}`}>Integrated Technology</p>
+        <p
+          className={`mt-1.5 text-[10px] font-medium uppercase tracking-[0.26em] ${
+            onLight ? "text-[#585651]" : "text-[#A7A196]"
+          }`}
+        >
+          Home AV
+        </p>
       </div>
     </div>
   )

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import { SiteChrome } from '@/components/site-chrome'
-import { Inter, Manrope } from 'next/font/google'
+import { Cormorant_Garamond, Manrope } from 'next/font/google'
 import { JsonLd } from '@/components/json-ld'
 import { blockSearchIndex } from '@/lib/seo-mode'
 import { OG_IMAGE, SITE_URL } from '@/lib/seo'
@@ -9,11 +9,22 @@ import { websiteSchema } from '@/lib/schema'
 import { SOCIAL_URLS } from '@/lib/site'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
-const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap' })
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
+  variable: '--font-display',
+  display: 'swap',
+})
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-manrope',
+  display: 'swap',
+})
 
 const SITE_DESCRIPTION =
-  'Elite Home AV plans audio, theater, lighting, surveillance, automation, and networking for homes and businesses in Lumberton, Beaumont, and Southeast Texas.'
+  'Custom home theater, whole-home audio, Lutron lighting, UniFi security cameras, gate access, and commercial-grade Wi-Fi for Lumberton, Beaumont, and Southeast Texas.'
 
 const localBusiness = {
   '@context': 'https://schema.org',
@@ -35,6 +46,10 @@ const localBusiness = {
   areaServed: [
     { '@type': 'City', name: 'Lumberton, Texas' },
     { '@type': 'City', name: 'Beaumont, Texas' },
+    { '@type': 'City', name: 'Orange, Texas' },
+    { '@type': 'City', name: 'Nederland, Texas' },
+    { '@type': 'City', name: 'Port Neches, Texas' },
+    { '@type': 'City', name: 'Silsbee, Texas' },
     { '@type': 'AdministrativeArea', name: 'Southeast Texas' },
   ],
   contactPoint: {
@@ -49,7 +64,7 @@ const localBusiness = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Integrated Home Technology in Southeast Texas | ELITE',
+  title: 'Home Theater, Security Cameras & Smart Home | Lumberton & Beaumont TX | Elite Home AV',
   description: SITE_DESCRIPTION,
   keywords: ['home theater', 'home audio', 'lighting control', 'surveillance', 'access control', 'automation', 'networking', 'Lumberton TX', 'Southeast Texas'],
   alternates: { canonical: '/' },
@@ -83,7 +98,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0B1526',
+  themeColor: '#0E0F11',
 }
 
 export default function RootLayout({
@@ -92,7 +107,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`dark ${inter.variable} ${manrope.variable}`}>
+    <html lang="en" className={`dark ${cormorant.variable} ${manrope.variable}`}>
       <body className="font-sans antialiased bg-background text-foreground">
         <JsonLd data={[localBusiness, websiteSchema()]} />
         <SiteChrome>{children}</SiteChrome>

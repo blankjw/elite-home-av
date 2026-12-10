@@ -73,7 +73,7 @@ export default function Home() {
               <div className="experience-photo">
                 <EditorialImage
                   name="outdoor"
-                  alt="Discreet landscape speaker positioned beside a sunlit stone terrace"
+                  alt="Matte-black Sonos speaker on a travertine console flowing out to a limestone terrace with architectural patio audio"
                 />
               </div>
               <div className="experience-caption">
@@ -105,9 +105,9 @@ export default function Home() {
         <figure>
           <EditorialImage
             name="control"
-            alt="Four-button brushed bronze keypad mounted flush on a limestone wall"
+            alt="Flush-mounted in-wall RTI touchscreen panel on a honed limestone wall showing lighting, audio, climate, and a live UniFi Protect driveway camera"
           />
-          <figcaption>Flush architectural keypad control</figcaption>
+          <figcaption>In-wall RTI control with live UniFi Protect view</figcaption>
         </figure>
         <div className="control-copy">
           <p className="e-kicker">Tactile simplicity</p>
@@ -202,9 +202,9 @@ export default function Home() {
           <figure>
             <EditorialImage
               name="network"
-              alt="Neatly dressed structured network cabling and black rack hardware"
+              alt="Custom equipment rack with UniFi Dream Machine Pro Max, UniFi Pro Max PoE switches, combed patch cabling, and matte-black Sonos amplifiers"
             />
-            <figcaption>Structured rack wiring &amp; managed network backbone</figcaption>
+            <figcaption>UniFi network core &amp; multi-zone Sonos rack integration</figcaption>
           </figure>
         </div>
       </section>

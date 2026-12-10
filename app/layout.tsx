@@ -24,7 +24,7 @@ const manrope = Manrope({
 })
 
 const SITE_DESCRIPTION =
-  'Elite Home AV plans audio, theater, lighting, surveillance, automation, and networking for homes and businesses in Lumberton, Beaumont, and Southeast Texas.'
+  'Custom home theater, whole-home audio, Lutron lighting, UniFi security cameras, gate access, and commercial-grade Wi-Fi for Lumberton, Beaumont, and Southeast Texas.'
 
 const localBusiness = {
   '@context': 'https://schema.org',
@@ -46,6 +46,10 @@ const localBusiness = {
   areaServed: [
     { '@type': 'City', name: 'Lumberton, Texas' },
     { '@type': 'City', name: 'Beaumont, Texas' },
+    { '@type': 'City', name: 'Orange, Texas' },
+    { '@type': 'City', name: 'Nederland, Texas' },
+    { '@type': 'City', name: 'Port Neches, Texas' },
+    { '@type': 'City', name: 'Silsbee, Texas' },
     { '@type': 'AdministrativeArea', name: 'Southeast Texas' },
   ],
   contactPoint: {
@@ -60,7 +64,7 @@ const localBusiness = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Integrated Home Technology in Southeast Texas | ELITE',
+  title: 'Home Theater, Security Cameras & Smart Home | Lumberton & Beaumont TX | Elite Home AV',
   description: SITE_DESCRIPTION,
   keywords: ['home theater', 'home audio', 'lighting control', 'surveillance', 'access control', 'automation', 'networking', 'Lumberton TX', 'Southeast Texas'],
   alternates: { canonical: '/' },

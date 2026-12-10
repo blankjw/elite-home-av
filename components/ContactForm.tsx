@@ -54,14 +54,14 @@ function ContactFormInner() {
   }
 
   const fieldClass =
-    "w-full bg-[#152942] border border-[#78899C] rounded-sm text-white placeholder-[#B8C3CF] px-3 py-3 text-sm focus:border-[#AAB6C5] transition-colors"
+    "w-full bg-[#15171A] border border-[#2B2E33] rounded-none text-[#F4F1EA] placeholder-[#9C968B] px-3.5 py-3 text-sm focus:border-[#C4A267] transition-colors"
 
   if (status === "saved") {
     return (
       <div className="border-t border-[#31445A] pt-8">
         <h2 className="text-xl font-medium text-white">Thank you for getting in touch.</h2>
         <p className="mt-3 text-[#C3CCD7] leading-relaxed">
-          Your inquiry was accepted. John will follow up using the contact details you provided. For time-sensitive help, please call.
+          Your inquiry is in. I will follow up using the contact details you left. If you need help sooner, call me directly.
         </p>
         <div className="mt-6">
           <SiteCta href={CONTACT.phoneHref} variant="text">
@@ -100,7 +100,7 @@ function ContactFormInner() {
         </div>
         <div>
           <label htmlFor="service" className="block text-xs text-[#9BA7B5] mb-2">Solution</label>
-          <select id="service" required value={formData.service} onChange={(e) => setFormData((p) => ({ ...p, service: e.target.value }))} className={`${fieldClass} bg-[#0B1526]`}>
+          <select id="service" required value={formData.service} onChange={(e) => setFormData((p) => ({ ...p, service: e.target.value }))} className={`${fieldClass} bg-[#15171A]`}>
             <option value="" disabled>Select a solution</option>
             {services.map((s) => <option key={s} value={s}>{s}</option>)}
           </select>

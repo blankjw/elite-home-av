@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { Globe, Mail, MapPin, MessageSquare, Phone, UserPlus } from 'lucide-react'
+import { Globe, Mail, MapPin, MessageSquare, Phone, Star, UserPlus } from 'lucide-react'
 import { CARD } from '@/lib/card'
-import { SOCIAL_URLS } from '@/lib/site'
+import { GOOGLE_REVIEW_URL, SOCIAL_URLS } from '@/lib/site'
 import { cardQrSvg, getLiveCardUrl } from '@/lib/qr'
 
 export const metadata: Metadata = {
@@ -200,6 +200,17 @@ export default async function CardPage() {
           >
             <UserPlus className="h-5 w-5" aria-hidden="true" />
             Save Contact
+          </a>
+
+          <a
+            href={GOOGLE_REVIEW_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex w-full items-center justify-center gap-2.5 rounded-lg px-6 py-3.5 text-sm font-semibold tracking-wide transition-opacity hover:opacity-85"
+            style={{ border: `1px solid ${GOLD_DEEP}`, color: NAVY }}
+          >
+            <Star className="h-4 w-4" style={{ color: GOLD_DEEP }} aria-hidden="true" />
+            Leave a Google Review
           </a>
 
           <figure className="mt-9 flex flex-col items-center">

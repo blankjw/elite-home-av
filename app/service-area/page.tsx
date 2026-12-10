@@ -27,9 +27,21 @@ const areas = [
   },
   {
     num: "03",
-    title: "Mid-County & Orange, TX",
+    title: "Mid-County, TX",
     href: "/service-area/mid-county",
-    copy: "Serving Nederland, Port Neches, Groves, Vidor, and Orange with clean pre-wire, retrofit installs, outdoor audio, and local ongoing support.",
+    copy: "Serving Nederland, Port Neches, and Groves with clean pre-wire, patio AV, Lutron lighting and shades, UniFi Wi-Fi, and local ongoing support.",
+  },
+  {
+    num: "04",
+    title: "Silsbee & Kountze, TX",
+    href: "/service-area/silsbee",
+    copy: "Hardin County custom homes and acreage properties: home theaters, Sonos patio audio, UniFi cameras, gate access, and outbuilding Wi-Fi links.",
+  },
+  {
+    num: "05",
+    title: "Orange, Vidor & Bridge City, TX",
+    href: "/service-area/orange",
+    copy: "Orange County residential and small-business AV, Lutron RadioRA 3 lighting and shades, UniFi cameras, and storm-ready networks.",
   },
 ] as const
 
@@ -43,6 +55,11 @@ const specialtyPages = [
     title: "UniFi Security Cameras & Gate Access",
     href: "/service-area/security-cameras",
     copy: "Local-recording UniFi Protect cameras and gate entry across Lumberton, Beaumont, and Southeast Texas with no monthly subscription fees.",
+  },
+  {
+    title: "Hurricane-Ready & Business Networks",
+    href: "/services/storm-ready",
+    copy: "UPS generator transfer protection, dual-WAN failover, and clean UniFi racks built for Gulf Coast storms and offices.",
   },
 ] as const
 
@@ -93,7 +110,7 @@ export default function ServiceAreaPage() {
 
           <div className="mt-16 border-t border-[rgba(20,21,23,0.16)] pt-12">
             <p className="e-kicker">Popular local guides</p>
-            <div className="mt-6 grid gap-8 md:grid-cols-2">
+            <div className="mt-6 grid gap-8 md:grid-cols-3">
               {specialtyPages.map((item) => (
                 <Link
                   key={item.href}

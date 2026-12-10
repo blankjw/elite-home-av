@@ -3,6 +3,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ArrowUpRight } from "lucide-react"
 import { BrandLockup } from "@/components/brand-lockup"
+import { TrackedPhoneLink } from "@/components/tracked-phone-link"
 import { CONTACT, SOCIAL_LINKS } from "@/lib/site"
 
 export function Footer() {
@@ -48,7 +49,7 @@ export function Footer() {
           </div>
           <div>
             <p className="e-kicker">Direct contact</p>
-            <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
+            <TrackedPhoneLink location="footer" />
             <a href={CONTACT.emailHref}>{CONTACT.email}</a>
             <div className="e-footer-socials">
               {SOCIAL_LINKS.map(({ label, href }) => (

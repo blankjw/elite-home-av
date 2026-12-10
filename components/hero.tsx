@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowDown, ArrowUpRight } from "lucide-react"
 import { EditorialImage } from "@/components/editorial-image"
+import { TrackedPhoneLink } from "@/components/tracked-phone-link"
 import { CONTACT } from "@/lib/site"
 
 export function Hero() {
@@ -25,9 +26,9 @@ export function Hero() {
               <span>Request a quote</span>
               <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
-            <a className="arrival-call" href={CONTACT.phoneHref}>
+            <TrackedPhoneLink location="hero" className="arrival-call">
               Call {CONTACT.phone}
-            </a>
+            </TrackedPhoneLink>
           </div>
         </div>
       </div>

@@ -17,6 +17,7 @@ export const CONTACT = {
 } as const
 
 export const FACEBOOK_URL = "https://www.facebook.com/elitehomeavllc/"
+export const GOOGLE_REVIEW_URL = "https://g.page/r/CTmpQOYPyJtoEBM/review"
 
 export const SOCIAL_LINKS = [
   { label: "X", href: "https://x.com/elitehomeavllc" },

@@ -4,6 +4,12 @@ import { SOCIAL_URLS } from "@/lib/site"
 export const AREA_SERVED = [
   { "@type": "City", name: "Lumberton, Texas" },
   { "@type": "City", name: "Beaumont, Texas" },
+  { "@type": "City", name: "Orange, Texas" },
+  { "@type": "City", name: "Nederland, Texas" },
+  { "@type": "City", name: "Port Neches, Texas" },
+  { "@type": "City", name: "Groves, Texas" },
+  { "@type": "City", name: "Silsbee, Texas" },
+  { "@type": "City", name: "Vidor, Texas" },
   { "@type": "AdministrativeArea", name: "Southeast Texas" },
 ] as const
 
@@ -51,6 +57,21 @@ export function serviceSchema({
     url: `${SITE_URL}${path}`,
     provider: PROVIDER,
     areaServed: AREA_SERVED,
+  }
+}
+
+export function faqSchema(items: readonly { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
   }
 }
 

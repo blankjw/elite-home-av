@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation"
 import { ArrowUpRight } from "lucide-react"
 import { BrandLockup } from "@/components/brand-lockup"
 import { TrackedPhoneLink } from "@/components/tracked-phone-link"
-import { CONTACT, SOCIAL_LINKS } from "@/lib/site"
+import { CONTACT, GOOGLE_REVIEW_URL, SOCIAL_LINKS } from "@/lib/site"
 
 export function Footer() {
   const path = usePathname()
@@ -51,6 +51,9 @@ export function Footer() {
             <p className="e-kicker">Direct contact</p>
             <TrackedPhoneLink location="footer" />
             <a href={CONTACT.emailHref}>{CONTACT.email}</a>
+            <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer">
+              Leave a Google review
+            </a>
             <div className="e-footer-socials">
               {SOCIAL_LINKS.map(({ label, href }) => (
                 <a

@@ -4,7 +4,8 @@ import { usePathname } from "next/navigation"
 import Link from "next/link"
 import { Menu, X, ArrowUpRight } from "lucide-react"
 import { BrandLockup } from "@/components/brand-lockup"
-import { CONTACT, NAV_LINKS } from "@/lib/site"
+import { TrackedPhoneLink } from "@/components/tracked-phone-link"
+import { NAV_LINKS } from "@/lib/site"
 
 export function Header() {
   const [open, setOpen] = useState(false)
@@ -71,9 +72,7 @@ export function Header() {
               <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           ))}
-          <a href={CONTACT.phoneHref} className="e-mobile-phone">
-            {CONTACT.phone}
-          </a>
+          <TrackedPhoneLink location="header_mobile" className="e-mobile-phone" />
         </nav>
       )}
     </header>

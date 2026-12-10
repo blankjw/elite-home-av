@@ -73,7 +73,7 @@ export default function Home() {
               <div className="experience-photo">
                 <EditorialImage
                   name="outdoor"
-                  alt="Matte-black Sonos speaker on a travertine console flowing out to a limestone terrace with architectural patio audio"
+                  alt="Flush frameless in-ceiling architectural speakers inside and recessed cedar-soffit speakers on the patio, controlled from a multi-zone tablet"
                 />
               </div>
               <div className="experience-caption">
@@ -105,9 +105,9 @@ export default function Home() {
         <figure>
           <EditorialImage
             name="control"
-            alt="Flush-mounted in-wall RTI touchscreen panel on a honed limestone wall showing lighting, audio, climate, and a live UniFi Protect driveway camera"
+            alt="Flush-mounted RTI in-wall touchpanel on a smooth architectural plaster wall showing lighting, audio, shades, climate, and a live UniFi Protect front-entry camera, paired with an RTI handheld remote"
           />
-          <figcaption>In-wall RTI control with live UniFi Protect view</figcaption>
+          <figcaption>RTI wall panel &amp; handheld control with live UniFi Protect</figcaption>
         </figure>
         <div className="control-copy">
           <p className="e-kicker">Tactile simplicity</p>
@@ -202,9 +202,9 @@ export default function Home() {
           <figure>
             <EditorialImage
               name="network"
-              alt="Custom equipment rack with UniFi Dream Machine Pro Max, UniFi Pro Max PoE switches, combed patch cabling, and matte-black Sonos amplifiers"
+              alt="19-inch matte-black equipment rack housing brushed-silver UniFi rackmount hardware above four matte-black Sonos Amps on custom rack shelves"
             />
-            <figcaption>UniFi network core &amp; multi-zone Sonos rack integration</figcaption>
+            <figcaption>UniFi rack core &amp; multi-zone Sonos Amp integration</figcaption>
           </figure>
         </div>
       </section>

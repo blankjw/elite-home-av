@@ -6,8 +6,8 @@ export const SOLUTIONS = [
     seoDescription:
       "Whole-home Sonos audio, flush in-ceiling architectural speakers, and outdoor patio sound systems installed by Elite Home AV across Lumberton, Beaumont, and Southeast Texas.",
     body: "I design speaker placement, rack-mounted Sonos amplification, and simple room control so music sounds clear indoors and out on the patio without countertop clutter.",
-    image: "/images/editorial/outdoor-1536.webp",
-    imageAlt: "Covered limestone and cedar patio with four evenly spaced ceiling speakers and an outdoor TV",
+    image: "/images/editorial/patio-audio-1536.webp",
+    imageAlt: "Covered limestone patio with recessed speakers in a timber ceiling",
     outcomes: [
       "Flush architectural in-ceiling and weather-rated patio speakers tuned to each room",
       "Rack-mounted Sonos Amps hidden cleanly in your equipment closet with labeled wiring",
@@ -40,8 +40,8 @@ export const SOLUTIONS = [
     seoDescription:
       "Lutron RadioRA 3 lighting control, architectural keypads, and Lutron motorized shades installed by Elite Home AV in Lumberton, Beaumont, and Southeast Texas.",
     body: "Replace banks of plastic dimmers with engraved Lutron keypads and motorized Lutron shades that follow sunrise, sunset, and how you actually use each room.",
-    image: "/images/editorial/lighting-1536.webp",
-    imageAlt: "Brushed-brass Lutron Palladiom wall keypad with motorized Lutron shades and warm cove lighting",
+    image: "/images/editorial/sunnata-scenes-1536.webp",
+    imageAlt: "White keypad with All On, Relax, Off and raise/lower controls beside two illuminated dimmers",
     outcomes: [
       "Lutron RadioRA 3 dimming and engraved keypads labeled for everyday scenes like Cooking, Evening, and Goodnight",
       "Quiet Lutron motorized roller shades scheduled around Texas afternoon heat and glare",
@@ -56,7 +56,7 @@ export const SOLUTIONS = [
     summary: "Hardwired UniFi Protect 4K cameras and UniFi Access gate and door entry with local recording and zero monthly fees.",
     seoDescription:
       "Hardwired UniFi Protect security cameras, license plate recognition, and UniFi Access gate and door entry with local recording in Lumberton, Beaumont, and Southeast Texas.",
-    body: "Every UniFi Protect camera and UniFi Access gate or door reader is hardwired back to your own local NVR so footage loads fast and stays yours without monthly cloud fees.",
+    body: "I wire cameras and gate readers for local control and recording. For a distant gate or barn, I check the line of sight for a long-range wireless bridge. If trees block the path, I plan a buried fiber route instead.",
     image: "/images/editorial/entry.webp",
     imageAlt: "Flush-mounted black-glass UniFi Access reader beside a modern architectural front door",
     outcomes: [
@@ -74,8 +74,8 @@ export const SOLUTIONS = [
     seoDescription:
       "RTI home automation, in-wall touchpanels, and universal remotes integrating Lutron lighting, Lutron shades, Sonos audio, and UniFi Protect in Southeast Texas.",
     body: "Good automation cuts out app juggling. I program custom RTI wall panels and handheld remotes so anyone in your house can run lights, shades, audio, TV, and gate views without guessing.",
-    image: "/images/editorial/control-1536.webp",
-    imageAlt: "Flush-mounted RTI in-wall touchpanel showing lighting, audio, shades, climate, and live UniFi Protect entry view",
+    image: "/images/editorial/sunnata-scenes-1536.webp",
+    imageAlt: "White keypad with All On, Relax, Off and raise/lower controls beside two illuminated dimmers",
     outcomes: [
       "Custom RTI in-wall touchpanels and ergonomic handheld remotes programmed around your routines",
       "One-touch Arrive, Entertaining, and Goodnight scenes across Lutron lighting, Lutron shades, and Sonos",
@@ -90,9 +90,9 @@ export const SOLUTIONS = [
     summary: "Commercial-grade UniFi gateways, PoE switching, ceiling Wi-Fi, clean equipment racks, and storm-ready failover.",
     seoDescription:
       "Commercial-grade UniFi Wi-Fi, structured wiring, clean AV equipment racks, and small-business networks installed by Elite Home AV across Lumberton, Beaumont, and Southeast Texas.",
-    body: "Every streaming room, camera, and office depends on the network behind the walls. I build labeled UniFi racks, hardwired ceiling access points, and clean power backup that stay online.",
-    image: "/images/editorial/network-1536.webp",
-    imageAlt: "19-inch matte-black equipment rack with brushed-silver UniFi rack hardware above four matte-black Sonos Amps",
+    body: "Every streaming room, camera, and office depends on the network behind the walls. I wire ceiling access points back to a labeled UniFi rack. For rural homes and lake properties, I can set up dual-WAN failover so Starlink takes over automatically if the main connection drops.",
+    image: "/images/editorial/integrated-rack-1536.webp",
+    imageAlt: "In-wall equipment rack with illuminated network ports, patch cables, four amplifiers, control processor, receiver and power conditioner",
     outcomes: [
       "Hardwired ceiling-mounted UniFi Wi-Fi access points that eliminate dead zones in brick and multi-story homes",
       "Clean, labeled 19-inch racks housing UniFi gateways, PoE switches, Sonos Amps, and UPS battery backup",

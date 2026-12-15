@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
+import { TheaterDetail } from "@/components/theater-detail"
 import { SolutionDetail } from "@/components/solution-detail"
 import { SOLUTIONS, solutionBySlug } from "@/lib/solutions"
 import { pageMetadata } from "@/lib/seo"
@@ -34,6 +35,6 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
         { name: solution.title, path: `/services/${solution.slug}` },
       ]),
     ]} />
-    <SolutionDetail solution={solution} />
+    {slug === "theater" ? <TheaterDetail solution={solution} /> : <SolutionDetail solution={solution} />}
   </>
 }

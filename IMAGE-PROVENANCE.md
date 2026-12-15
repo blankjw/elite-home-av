@@ -34,3 +34,12 @@ Photorealistic professional architectural editorial landscape 1536x1024. A conte
 Photorealistic technical editorial photograph landscape 1536x1024. Precision organized residential network installation detail. Close oblique view of a black standard 19-inch network rack: horizontal ethernet patch panel above a network switch, short neatly dressed slender blue ethernet cables making orderly graceful parallel arcs between ports, tiny restrained green status LEDs, realistic rack screws and perforated black metal ventilation below. Crop tightly so components fill composition, shallow but not excessively blurry depth of field, luminous soft side light on charcoal metal and blue cables, no room furniture or living space. Sober engineering craftsmanship, credible mechanically plausible cable routing, not sci-fi, not neon, no large readable text, no logos, no watermarks, no people. Premium website infrastructure image, distinct macro technical subject. Generated illustrative installation concept, not actual client equipment.
 
 Retained entry concept `public/images/concepts/surveillance-entry.png` was inspected and exported lossily as `public/images/editorial/entry.webp`; not represented as a new generation.
+
+## December 15, 2026 — Antigravity concepts
+
+Wired-rack (first option), patio-audio and wall-control are generated design illustrations, not client installations or evidence of specific hardware. Responsive 768 and 1536 WebP exports. Opening arrival photograph unchanged.
+
+December 15 revision: sunnata-scenes and integrated-rack are AI-generated design concepts (image_gen), not product photography or customer work. They replace the earlier keypad and rack in the preview.
+Reference update: John supplied Lutron and UniFi screenshots for the three-button keypad with raise and lower controls and cool white patch lighting. Both images remain AI concepts.
+The integrated-rack concept was revised with image_gen to show a recessed in-wall installation instead of a wood cabinet.
+Homepage: theater-rack is an AI reinterpretation of owner-supplied IMG_4514, including modified equipment details. network-rack is a fictional commercial AI concept. Neither is an unedited project photo. Both generated with image_gen, 512 and 1024 px WebP.

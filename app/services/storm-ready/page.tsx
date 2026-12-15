@@ -91,11 +91,11 @@ export default function StormReadyPage() {
         <div className="e-shell">
           <div className="mb-14 overflow-hidden">
             <EditorialImage
-              name="network"
-              alt="19-inch matte-black equipment rack with brushed-silver UniFi rack hardware and multi-zone Sonos Amps"
+              name="integrated-rack"
+              alt="In-wall equipment rack with illuminated network ports, patch cables, four amplifiers, control processor, receiver and power conditioner"
               priority
               sizes="100vw"
-              className="h-[clamp(280px,42vw,560px)] w-full object-cover"
+              className="w-full h-auto"
             />
           </div>
 

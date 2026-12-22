@@ -192,6 +192,48 @@ export default async function SiteOnboardingPage({
               </div>
             </div>
 
+            {/* Gate & Door Unlock Schedule */}
+            <div className="space-y-4">
+              <div>
+                <p className="eyebrow mb-2">Business Hours Schedule</p>
+                <h3 className="text-xl font-medium text-white">Keeping the Gate Open During Workday Business Hours</h3>
+                <p className="mt-1.5 text-sm text-[#9BA7B5]">
+                  Admins can set a recurring Unlock Schedule in UniFi Access so the gate stays open automatically during business hours and locks back down after hours.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="border border-[#2B2E33] bg-[#15171A] p-6 space-y-3">
+                  <p className="text-xs uppercase tracking-wider text-[#C4A267]">Recurring Schedule</p>
+                  <h4 className="text-base font-medium text-white">Set Workday Open Hours (Gate Hub)</h4>
+                  <ol className="list-decimal list-inside space-y-2 text-sm text-[#C3CCD7] leading-relaxed">
+                    <li>Sign in at <strong className="text-white">unifi.ui.com</strong> (or open the <strong className="text-white">UniFi Access</strong> app) and open <strong className="text-white">Access</strong>.</li>
+                    <li>Go to <strong className="text-white">Devices</strong> &rarr; select your <strong className="text-white">Gate Hub</strong> &rarr; <strong className="text-white">Overview &rarr; Locations</strong> &rarr; select the <strong className="text-white">Gate</strong>.</li>
+                    <li>Open <strong className="text-white">Settings &rarr; Unlock Schedule</strong> and turn on <strong className="text-white">Enable Unlock Schedule</strong>.</li>
+                    <li>Choose <strong className="text-white">Custom</strong> (or a <strong className="text-white">Predefined</strong> schedule) and set your workday days and hours, such as <strong className="text-white">Monday through Friday, 8:00 AM to 5:00 PM</strong>.</li>
+                    <li>Optional: add <strong className="text-white">Holiday Exceptions</strong> so the gate stays closed on holidays, or turn on <strong className="text-white">First-Person-In Requirement</strong> so the gate stays closed until the first authorized staff member opens it with a PIN, Face Unlock, card, or phone tap.</li>
+                    <li>Click <strong className="text-white">Apply Changes</strong>. The gate will hold open during your scheduled window and return to normal locked operation when the window ends.</li>
+                  </ol>
+                </div>
+
+                <div className="border border-[#2B2E33] bg-[#15171A] p-6 space-y-3">
+                  <p className="text-xs uppercase tracking-wider text-[#C4A267]">One-Time Changes</p>
+                  <h4 className="text-base font-medium text-white">Close Early or Hold Open After Hours</h4>
+                  <ul className="space-y-2.5 text-sm text-[#C3CCD7] leading-relaxed">
+                    <li>
+                      <strong className="text-white">Close early during business hours:</strong> Open <strong className="text-white">Access &rarr; Dashboard</strong>, hover over the gate, and choose <strong className="text-white">Lock Settings &rarr; Overview &rarr; Lock Now</strong>.
+                    </li>
+                    <li>
+                      <strong className="text-white">Hold open outside business hours:</strong> Open the <strong className="text-white">Gate Hub &rarr; Overview &rarr; Locations &rarr; select the Gate &rarr; Overview &rarr; Leave Unlocked &rarr; Leave Unlocked Timer</strong>, pick a duration (10 min, 30 min, 1 hour, custom time, or Always Unlocked), and click <strong className="text-white">Start</strong>.
+                    </li>
+                    <li>
+                      <strong className="text-white">Automatic resume:</strong> Once a temporary timer ends, the gate locks and automatically returns to your regular workday schedule.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
             {/* Day-to-day manager reference */}
             <div className="border border-[#2B2E33] bg-[#11151B]/60 p-6">
               <h3 className="text-base font-medium text-white">Quick Manager Reference (After Initial Setup)</h3>

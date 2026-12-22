@@ -156,6 +156,42 @@ export default async function SiteOnboardingPage({
               </div>
             </div>
 
+            {/* Face Unlock & NFC Phone Tap Setup */}
+            <div className="space-y-4">
+              <div>
+                <p className="eyebrow mb-2">Employee Setup</p>
+                <h3 className="text-xl font-medium text-white">Setting Up Face Unlock &amp; NFC Phone Tap</h3>
+                <p className="mt-1.5 text-sm text-[#9BA7B5]">
+                  Once you accept your UniFi Endpoint email invite, it takes under a minute to turn on hands-free Face Unlock and phone tap.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="border border-[#2B2E33] bg-[#15171A] p-6 space-y-3">
+                  <p className="text-xs uppercase tracking-wider text-[#C4A267]">Facial Recognition</p>
+                  <h4 className="text-base font-medium text-white">Face Unlock</h4>
+                  <ol className="list-decimal list-inside space-y-2 text-sm text-[#C3CCD7] leading-relaxed">
+                    <li>Open the <strong className="text-white">UniFi Endpoint</strong> app on your phone.</li>
+                    <li>Tap <strong className="text-white">Upload Face Photo for Face Unlock</strong> (or tap your profile icon &rarr; <strong className="text-white">Door Access &rarr; Face Photo</strong>).</li>
+                    <li>Stand in good lighting with no sunglasses, masks, or glare, and slowly move your head to complete the circle. Tap <strong className="text-white">Done</strong>.</li>
+                    <li><strong className="text-white">To unlock the door:</strong> Face the G3 Intercom and look straight at the camera for a second.</li>
+                  </ol>
+                </div>
+
+                <div className="border border-[#2B2E33] bg-[#15171A] p-6 space-y-3">
+                  <p className="text-xs uppercase tracking-wider text-[#C4A267]">Phone &amp; Watch Tap</p>
+                  <h4 className="text-base font-medium text-white">NFC Phone Tap (Touch Pass &amp; Mobile Tap)</h4>
+                  <ol className="list-decimal list-inside space-y-2 text-sm text-[#C3CCD7] leading-relaxed">
+                    <li>Open <strong className="text-white">UniFi Endpoint</strong> after accepting your invite.</li>
+                    <li><strong className="text-white">Apple Wallet / Google Wallet (Touch Pass):</strong> Tap <strong className="text-white">Add to Apple Wallet</strong> or <strong className="text-white">Add to Google Wallet</strong> &rarr; <strong className="text-white">Add</strong>.</li>
+                    <li><strong className="text-white">iPhone &amp; Apple Watch:</strong> Express Mode turns on automatically. Just tap your phone or watch to the G3 Intercom without opening any app (works offline too).</li>
+                    <li><strong className="text-white">Android:</strong> Wake your phone screen and tap the back of the phone against the G3 Intercom.</li>
+                    <li><strong className="text-white">Mobile Tap (App / Bluetooth):</strong> Keep Bluetooth on for UniFi Endpoint and tap your phone to the reader or press Unlock in the app.</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+
             {/* Day-to-day manager reference */}
             <div className="border border-[#2B2E33] bg-[#11151B]/60 p-6">
               <h3 className="text-base font-medium text-white">Quick Manager Reference (After Initial Setup)</h3>

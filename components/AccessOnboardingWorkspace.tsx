@@ -6,10 +6,11 @@ import { CONTACT } from "@/lib/site"
 import type { EmployeeRow, EmployeeStatus, OnboardingData } from "@/lib/onboarding-store"
 
 const UNLOCK_METHOD_OPTIONS = [
-  "UniFi Endpoint Mobile App",
+  "Face Unlock (Facial Recognition)",
+  "NFC Phone Tap (Touch Pass / Apple & Google Wallet)",
+  "Mobile Tap (UniFi Endpoint App)",
   "Personal PIN Code",
   "NFC Keycard / Key Fob",
-  "Face Unlock",
 ] as const
 
 const DOOR_MODES = [

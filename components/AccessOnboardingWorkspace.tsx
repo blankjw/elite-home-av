@@ -1,7 +1,6 @@
 "use client"
 
-import { FormEvent, Suspense, useCallback, useEffect, useMemo, useState } from "react"
-import { useSearchParams } from "next/navigation"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { track } from "@vercel/analytics"
 import { CONTACT } from "@/lib/site"
 import type { EmployeeRow, EmployeeStatus, OnboardingData } from "@/lib/onboarding-store"
@@ -62,71 +61,37 @@ function makeEmployeeRow(): EmployeeRow {
   }
 }
 
-function AccessOnboardingWorkspaceInner({ slug }: { slug: string }) {
-  const params = useSearchParams()
-  const storageKey = `ehav_onboarding_code_${slug}`
-
-  const [codeInput, setCodeInput] = useState("")
-  const [activeCode, setActiveCode] = useState<string | null>(null)
-  const [loading, setLoading] = useState(false)
+export default function AccessOnboardingWorkspace({ slug }: { slug: string }) {
+  const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
   const [notice, setNotice] = useState("")
   const [updatedAt, setUpdatedAt] = useState<string | null>(null)
   const [data, setData] = useState<OnboardingData | null>(null)
 
-  const loadWorkspace = useCallback(
-    async (codeToTry: string) => {
-      const clean = codeToTry.trim()
-      if (!clean) return
-      setLoading(true)
-      setError("")
-      setNotice("")
-      try {
-        const res = await fetch(`/api/access-onboarding/${encodeURIComponent(slug)}`, {
-          headers: { "x-access-code": clean },
-          cache: "no-store",
-        })
-        const json = await res.json()
-        if (!res.ok) {
-          throw new Error(json?.error || "Could not unlock this site.")
-        }
-        setActiveCode(clean)
-        setData(json.data)
-        setUpdatedAt(json.updatedAt)
-        try {
-          sessionStorage.setItem(storageKey, clean)
-        } catch {
-          // Ignore storage restrictions
-        }
-      } catch (err) {
-        setActiveCode(null)
-        setData(null)
-        setError(err instanceof Error ? err.message : "Could not unlock this site.")
-      } finally {
-        setLoading(false)
+  const loadWorkspace = useCallback(async () => {
+    setLoading(true)
+    setError("")
+    try {
+      const res = await fetch(`/api/access-onboarding/${encodeURIComponent(slug)}`, {
+        cache: "no-store",
+      })
+      const json = await res.json()
+      if (!res.ok) {
+        throw new Error(json?.error || "Could not load this onboarding sheet.")
       }
-    },
-    [slug, storageKey]
-  )
+      setData(json.data)
+      setUpdatedAt(json.updatedAt)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not load this onboarding sheet.")
+    } finally {
+      setLoading(false)
+    }
+  }, [slug])
 
   useEffect(() => {
-    const queryCode = params.get("code")
-    if (queryCode) {
-      setCodeInput(queryCode)
-      void loadWorkspace(queryCode)
-      return
-    }
-    try {
-      const saved = sessionStorage.getItem(storageKey)
-      if (saved) {
-        setCodeInput(saved)
-        void loadWorkspace(saved)
-      }
-    } catch {
-      // Ignore storage restrictions
-    }
-  }, [params, storageKey, loadWorkspace])
+    void loadWorkspace()
+  }, [loadWorkspace])
 
   const filledEmployees = useMemo(
     () =>
@@ -183,17 +148,14 @@ function AccessOnboardingWorkspaceInner({ slug }: { slug: string }) {
   }
 
   async function saveWorkspace(notifyElite: boolean) {
-    if (!data || !activeCode) return
+    if (!data) return
     setSaving(true)
     setError("")
     setNotice("")
     try {
       const res = await fetch(`/api/access-onboarding/${encodeURIComponent(slug)}`, {
         method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          "x-access-code": activeCode,
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ data }),
       })
       const json = await res.json()
@@ -236,7 +198,7 @@ function AccessOnboardingWorkspaceInner({ slug }: { slug: string }) {
           slug,
           employee_count: filledEmployees.length,
         })
-        setNotice("Saved! Anyone with this link and access code will see these updates immediately.")
+        setNotice("Saved! Your updates are live on this page.")
       }
     } catch (err) {
       setError(
@@ -249,50 +211,26 @@ function AccessOnboardingWorkspaceInner({ slug }: { slug: string }) {
     }
   }
 
-  function handleUnlockSubmit(e: FormEvent) {
-    e.preventDefault()
-    void loadWorkspace(codeInput)
-  }
-
   const fieldClass =
     "w-full bg-[#15171A] border border-[#2B2E33] rounded-none text-[#F4F1EA] placeholder-[#9C968B] px-3.5 py-2.5 text-sm focus:border-[#C4A267] focus:outline-none transition-colors"
 
-  if (!data || !activeCode) {
+  if (loading && !data) {
     return (
-      <div className="border-t border-[#31445A] pt-8 max-w-md">
-        <p className="eyebrow mb-2">Step 2</p>
-        <h2 className="text-2xl font-medium text-white">Unlock Live Onboarding Sheet</h2>
-        <p className="mt-2 text-sm text-[#9BA7B5]">
-          Enter the access code provided by Elite Home AV to view and update the employee roster for{" "}
-          <span className="text-white font-medium">{slug}</span>.
+      <div className="border-t border-[#31445A] pt-8">
+        <p className="text-sm text-[#9BA7B5]">Loading live onboarding sheet...</p>
+      </div>
+    )
+  }
+
+  if (!data) {
+    return (
+      <div className="border-t border-[#31445A] pt-8 space-y-4">
+        <p role="alert" className="border border-red-500/40 bg-red-950/30 px-4 py-3 text-sm text-red-300">
+          {error || "Could not load onboarding sheet."}
         </p>
-
-        {error ? (
-          <p role="alert" className="mt-4 border border-red-500/40 bg-red-950/30 px-4 py-3 text-sm text-red-300">
-            {error}
-          </p>
-        ) : null}
-
-        <form onSubmit={handleUnlockSubmit} className="mt-6 space-y-4">
-          <div>
-            <label htmlFor="accessCode" className="block text-xs text-[#9BA7B5] mb-2">
-              Site Access Code
-            </label>
-            <input
-              id="accessCode"
-              type="password"
-              required
-              autoComplete="off"
-              placeholder="Enter 6-digit code"
-              value={codeInput}
-              onChange={(e) => setCodeInput(e.target.value)}
-              className={fieldClass}
-            />
-          </div>
-          <button type="submit" disabled={loading} className="e-button disabled:opacity-60">
-            {loading ? "Unlocking..." : "Open Onboarding Sheet"}
-          </button>
-        </form>
+        <button type="button" onClick={() => void loadWorkspace()} className="e-button">
+          Try Again
+        </button>
       </div>
     )
   }
@@ -317,7 +255,7 @@ function AccessOnboardingWorkspaceInner({ slug }: { slug: string }) {
         <div className="flex flex-wrap gap-3">
           <button
             type="button"
-            onClick={() => void loadWorkspace(activeCode)}
+            onClick={() => void loadWorkspace()}
             disabled={loading}
             className="border border-[#31445A] px-3.5 py-2 text-xs font-medium text-[#C3CCD7] hover:border-[#C4A267] hover:text-white transition-colors"
           >
@@ -653,13 +591,5 @@ function AccessOnboardingWorkspaceInner({ slug }: { slug: string }) {
         </button>
       </div>
     </div>
-  )
-}
-
-export default function AccessOnboardingWorkspace({ slug }: { slug: string }) {
-  return (
-    <Suspense fallback={<p className="text-sm text-[#9BA7B5]">Loading onboarding sheet...</p>}>
-      <AccessOnboardingWorkspaceInner slug={slug} />
-    </Suspense>
   )
 }

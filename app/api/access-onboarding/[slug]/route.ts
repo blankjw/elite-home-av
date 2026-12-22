@@ -1,19 +1,20 @@
 import { NextRequest, NextResponse } from "next/server"
-import {
-  getOnboardingSite,
-  saveOnboardingSite,
-  OnboardingStoreError,
-  type OnboardingData,
-} from "@/lib/onboarding-store"
+import type { OnboardingData } from "@/lib/onboarding-store"
 
 export const dynamic = "force-dynamic"
 
-function readCode(req: NextRequest): string {
-  return (
-    req.headers.get("x-access-code") ||
-    req.nextUrl.searchParams.get("code") ||
-    ""
-  )
+const BACKEND_BASE = (
+  process.env.ONBOARDING_BACKEND_URL ||
+  "https://johns-mac-studio.tail66574e.ts.net:10000/onboarding"
+).replace(/\/+$/, "")
+
+function normalizeSlug(raw: string): string {
+  return raw
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 64)
 }
 
 function sanitizeData(input: unknown): OnboardingData {
@@ -62,20 +63,28 @@ function sanitizeData(input: unknown): OnboardingData {
 }
 
 export async function GET(
-  req: NextRequest,
+  _req: NextRequest,
   context: { params: Promise<{ slug: string }> }
 ) {
   try {
-    const { slug } = await context.params
-    const record = await getOnboardingSite(slug, readCode(req))
-    return NextResponse.json(record, {
+    const { slug: rawSlug } = await context.params
+    const slug = normalizeSlug(rawSlug)
+    if (!slug) {
+      return NextResponse.json({ error: "Invalid site." }, { status: 400 })
+    }
+    const upstream = await fetch(`${BACKEND_BASE}/api/${encodeURIComponent(slug)}`, {
+      cache: "no-store",
+    })
+    const json = await upstream.json()
+    return NextResponse.json(json, {
+      status: upstream.status,
       headers: { "Cache-Control": "no-store" },
     })
-  } catch (err) {
-    if (err instanceof OnboardingStoreError) {
-      return NextResponse.json({ error: err.message }, { status: err.status })
-    }
-    return NextResponse.json({ error: "Unable to load onboarding data." }, { status: 500 })
+  } catch {
+    return NextResponse.json(
+      { error: "Unable to load onboarding data right now. Please try again in a moment." },
+      { status: 502 }
+    )
   }
 }
 
@@ -84,17 +93,28 @@ export async function PUT(
   context: { params: Promise<{ slug: string }> }
 ) {
   try {
-    const { slug } = await context.params
+    const { slug: rawSlug } = await context.params
+    const slug = normalizeSlug(rawSlug)
+    if (!slug) {
+      return NextResponse.json({ error: "Invalid site." }, { status: 400 })
+    }
     const body = await req.json()
     const clean = sanitizeData(body?.data ?? body)
-    const record = await saveOnboardingSite(slug, readCode(req), clean)
-    return NextResponse.json(record, {
+    const upstream = await fetch(`${BACKEND_BASE}/api/${encodeURIComponent(slug)}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ data: clean }),
+      cache: "no-store",
+    })
+    const json = await upstream.json()
+    return NextResponse.json(json, {
+      status: upstream.status,
       headers: { "Cache-Control": "no-store" },
     })
-  } catch (err) {
-    if (err instanceof OnboardingStoreError) {
-      return NextResponse.json({ error: err.message }, { status: err.status })
-    }
-    return NextResponse.json({ error: "Unable to save onboarding data." }, { status: 500 })
+  } catch {
+    return NextResponse.json(
+      { error: "Unable to save changes right now. Please try again in a moment." },
+      { status: 502 }
+    )
   }
 }
